@@ -1,0 +1,31 @@
+<div class="container mt=4" >
+    <h2 class="text-center mb=4">5 days Weather Forecast</h2>
+    <div  class="row justify-content-center mb=4">
+        <div class="col-4">
+             <input type="text"[(ngModel)]="city" placeholder="Enter city name" class="form-control"/>
+        </div>
+       <div class="col-2">
+             <button (click)="searchWeather()" class="btn btn-primary">Search</button>
+       </div>
+       
+    </div>
+    <div class="text-center mt-4" *ngIf="loading">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading Weather Data...</p>
+    </div>
+    <div class="row" *ngIf="forecast?.time">
+        <div *ngFor="let day of forecast.time;let i=index"class="col-4 mb-4 mt-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h3> {{day | date:"EEE,dd-MM-YYYY"}}</h3> 
+                    <p class="text-danger">Max Temp:{{forecast.temperature_2m_max[i]}} °C</p>
+                    <p class="text-primary">Min Temp:{{forecast.temperature_2m_min[i]}} °C</p>
+                 </div>
+            </div>
+          
+        </div>
+    </div>
+
+</div>
